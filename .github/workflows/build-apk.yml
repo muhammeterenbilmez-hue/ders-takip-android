@@ -32,7 +32,7 @@ jobs:
       - name: Extract project
         run: |
           mkdir extracted
-          unzip -q DersTakipAndroid-Telefondan-APK.zip -d extracted
+          unzip -q Ders-Android-projesi-duzenlenmis.zip -d extracted
 
       - name: Build APK
         run: gradle -p extracted/DersTakipAndroid assembleDebug
