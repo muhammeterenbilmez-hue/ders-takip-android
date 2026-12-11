@@ -1,0 +1,40 @@
+
+name: Build Ders Takip APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Extract project
+        run: |
+          mkdir extracted
+          unzip -q DersTakipAndroid-Telefondan-APK.zip -d extracted
+
+      - name: Build APK
+        run: |
+          gradle --version
+          gradle -p extracted/DersTakipAndroid assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ders-takip-debug-apk
+          path: extracted/DersTakipAndroid/app/build/outputs/apk/debug/app-debug.apk
+          
